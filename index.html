@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бутончик — Искусство в каждом лепестке</title>
+    <style>
+        /* === БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ === */
+        :root {
+            --bg-color: #fbfbfd;
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --pink: #ff4d8d;
+            --purple: #9b51e0;
+            --success: #34c759; /* Apple Green */
+            --gradient: linear-gradient(135deg, #ff4d8d 0%, #9b51e0 100%);
+            --card-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка для якорей */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        /* Отступ при скролле, чтобы плавающее меню не перекрывало заголовки */
+        section {
+            scroll-margin-top: 100px; 
+        }
+
+        /* === ФОНОВЫЕ СВЕЧЕНИЯ (APPLE VIBE) === */
+        .ambient-glow-1, .ambient-glow-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: floatGlow 15s infinite alternate ease-in-out;
+        }
+
+        .ambient-glow-1 {
+            top: -100px;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: rgba(255, 77, 141, 0.4);
+        }
+
+        .ambient-glow-2 {
+            top: 20%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: rgba(155, 81, 224, 0.35);
+            animation-delay: -5s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 50px) scale(1.1); }
+            100% { transform: translate(-30px, 100px) scale(0.9); }
+        }
+
+        /* === НАВИГАЦИЯ === */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(251, 251, 253, 0.6);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* === ЛОГОТИП === */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover .logo-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin: 0 15px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .btn-login {
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.1);
+            color: var(--text-main);
+            padding: 8px 24px;
+            border-radius: 980px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: var(--gradient);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(155, 81, 224, 0.3);
+        }
+
+        /* === ГЛАВНЫЙ ЭКРАН (HERO) === */
+        .hero {
+            padding: 160px 5% 100px;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text-block {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5.5vw, 76px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: clamp(18px, 2vw, 24px);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 16px 36px;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 20px rgba(155, 81, 224, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 77, 141, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        /* Изображение в Hero с эффектом левитации */
+        .hero-image-block {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 40px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 30px 60px rgba(155, 81, 224, 0.15);
+            animation: floatBouquet 6s ease-in-out infinite;
+        }
+
+        @keyframes floatBouquet {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 28px;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+
+        /* === АССОРТИМЕНТ === */
+        .assortment {
+            padding: 100px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 60px;
+            letter-spacing: -0.02em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(155, 81, 224, 0.12);
+            border-color: rgba(255, 77, 141, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p.price {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .card .btn-buy {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            background: #f1f1f4;
+            color: var(--text-main);
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .btn-buy {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 8px 20px rgba(155, 81, 224, 0.25);
+        }
+
+        /* === ИСТОРИЯ КОМПАНИИ === */
+        .history {
+            margin: 100px 5%;
+            border-radius: 40px;
+            background: #101014;
+            color: white;
+            padding: 100px 5%;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+        }
+
+        .history::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -20%; width: 140%; height: 200%;
+            background: radial-gradient(circle at center, rgba(155, 81, 224, 0.25) 0%, transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .history-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .history-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .history-text {
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.6;
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+        }
+
+        /* === ФУТЕР === */
+        footer {
+            text-align: center;
+            padding: 50px 5%;
+            color: var(--text-secondary);
+            font-size: 15px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* === АНИМАЦИИ ПОЯВЛЕНИЯ === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 140px;
+            }
+            .hero-text-block {
+                order: 1;
+            }
+            .hero-image-block {
+                order: 2;
+                width: 100%;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .history { padding: 60px 20px; border-radius: 28px; }
+            .btn-primary, .btn-secondary { width: 100%; }
+            .hero-image-wrapper img { aspect-ratio: 1/1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые свечения -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Навигация -->
+    <nav>
+        <!-- Логотип, возвращающий наверх -->
+        <a href="#" class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff4d8d" />
+                        <stop offset="100%" stop-color="#9b51e0" />
+                    </linearGradient>
+                </defs>
+                <path d="M20 36C20 36 6 28 6 15C6 7 12 4 17 8C19 9.5 20 12 20 12C20 12 21 9.5 23 8C28 4 34 7 34 15C34 28 20 36 20 36Z" fill="url(#logoGrad)" />
+                <path d="M20 36C20 36 12 26 12 15C12 9 15 6 18 8C19.5 9 20 12 20 12C20 12 20.5 9 22 8C25 6 28 9 28 15C28 26 20 36 20 36Z" fill="#ffffff" fill-opacity="0.35"/>
+            </svg>
+            <span class="logo-text">Бутончик</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="#assortment">Коллекция</a>
+            <a href="#history">О бренде</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <button class="btn-login" onclick="alert('Форма авторизации в разработке. Скоро вы сможете зайти в личный кабинет!')">Личный кабинет</button>
+    </nav>
+
+    <!-- Главный экран (Hero) -->
+    <section class="hero reveal">
+        <div class="hero-text-block">
+            <h1>Эмоции в<br>каждом <span>лепестке</span></h1>
+            <p>Эксклюзивные авторские букеты с быстрой доставкой. Мы создаем не просто композиции, мы передаем ваши самые искренние чувства.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="document.getElementById('assortment').scrollIntoView()">Смотреть букеты</button>
+                <button class="btn-secondary" onclick="alert('Функция конструктора букетов скоро будет доступна!')">Собрать свой</button>
+            </div>
+        </div>
+        <div class="hero-image-block">
+            <div class="hero-image-wrapper">
+                <!-- Обновленная, стабильная картинка главного экрана -->
+                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Идеальный букет">
+            </div>
+        </div>
+    </section>
+
+    <!-- Ассортимент -->
+    <section id="assortment" class="assortment">
+        <h2 class="section-title reveal">Эксклюзивная коллекция</h2>
+        <div class="grid">
+            <!-- Карточка 1 -->
+            <div class="card reveal">
+                <!-- Новая стабильная картинка -->
+                <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Пурпурная Мечта">
+                <h3>Пурпурная Мечта</h3>
+                <p class="price">4 200 ₽</p>
+                <button class="btn-buy">Добавить в корзину</button>
+            </div>
+            <!-- Карточка 2 -->
+            <div class="card reveal" style="transition-delay: 0.1s;">
+                <!-- Та, что у вас работала -->
+                <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Розовый Рассвет">
+                <h3>Розовый Рассвет</h3>
+                <p class="price">3 800 ₽</p>
+                <button class="btn-buy">Добавить в корзину</button>
+            </div>
+            <!-- Карточка 3 -->
+            <div class="card reveal" style="transition-delay: 0.2s;">
+                <!-- Новая стабильная картинка -->
+                <img src="https://images.unsplash.com/photo-1523694576729-eb38e3eec175?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Нежная Элегия">
+                <h3>Нежная Элегия</h3>
+                <p class="price">5 500 ₽</p>
+                <button class="btn-buy">Добавить в корзину</button>
+            </div>
+            <!-- Карточка 4 -->
+            <div class="card reveal" style="transition-delay: 0.3s;">
+                <!-- Новая стабильная картинка -->
+                <img src="https://images.unsplash.com/photo-1508611116279-d57778b8686d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Бархатный Сезон">
+                <h3>Бархатный Сезон</h3>
+                <p class="price">6 100 ₽</p>
+                <button class="btn-buy">Добавить в корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- История (Слайд) -->
+    <section id="history" class="history reveal">
+        <div class="history-content">
+            <h2 class="history-title">Как расцвел «Бутончик»</h2>
+            <p class="history-text">
+                Наша история началась в 2015 году с маленькой семейной оранжереи. Мы всегда верили, что цветы — это самый честный язык чувств. «Бутончик» создавался с одной простой целью: доставлять счастье в его самом чистом, природном виде.<br><br>
+                Сегодня мы — команда профессиональных флористов, влюбленных в свое дело. Каждый букет собирается вручную, с вниманием к мельчайшим деталям, словно произведение искусства.
+            </p>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts" class="reveal">
+        <p>© 2023—2026 Цветочный магазин «Бутончик». Все права защищены. Разработано с любовью.</p>
+    </footer>
+
+    <!-- JS Логика -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Плавное появление элементов при скролле
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.15 
+            });
+
+            reveals.forEach(reveal => observer.observe(reveal));
+            
+            // Активация главного экрана сразу при загрузке
+            setTimeout(() => {
+                const hero = document.querySelector('.hero');
+                if (hero) hero.classList.add('active');
+            }, 100);
+
+            // 2. Интерактивность кнопок "Добавить в корзину"
+            const buyButtons = document.querySelectorAll('.btn-buy');
+            buyButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Сохраняем исходные стили и текст
+                    const originalText = this.innerText;
+                    
+                    // Меняем дизайн на "успешный"
+                    this.innerText = 'Добавлено ✅';
+                    this.style.background = 'var(--success)';
+                    this.style.color = '#ffffff';
+                    this.style.boxShadow = '0 8px 20px rgba(52, 199, 89, 0.4)';
+                    this.style.transform = 'scale(0.95)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+
+                    // Возвращаем обратно через 2.5 секунды
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.style.background = '';
+                        this.style.color = '';
+                        this.style.boxShadow = '';
+                    }, 2500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
